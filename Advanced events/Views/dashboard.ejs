@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Events — My Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+
+  <style>
+
+    :root {
+      --primary: #c8973a;
+      --dark: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --text-light: #e8e8e8;
+      --text-muted: #888;
+      --success: #5cb85c;
+      --danger: #e74c3c;
+      --info: #3498db;
+    }
+
+    body {
+      background-color: var(--dark);
+      color: var(--text-light);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .navbar {
+      background-color: rgba(15, 15, 15, 0.97);
+      border-bottom: 1px solid rgba(200, 151, 58, 0.3);
+      padding: 1rem 2rem;
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--primary) !important;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: var(--text-muted) !important;
+    }
+
+    .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    .btn-nav-login {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 2px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .btn-nav-login:hover {
+      background-color: var(--primary);
+      color: #000;
+    }
+
+    .dashboard-wrapper {
+      flex: 1;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #111;
+      border-right: 1px solid #1f1f1f;
+      padding: 32px 0;
+      display: none;
+    }
+
+    @media (min-width: 992px) {
+      .sidebar {
+        display: block;
+      }
+    }
+
+    .sidebar-profile {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid #1f1f1f;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      background: rgba(200, 151, 58, 0.15);
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 24px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar-nav a:hover {
+      color: var(--text-light);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .sidebar-nav a.active {
+      color: var(--primary);
+      border-left-color: var(--primary);
+      background: rgba(200,151,58,0.05);
+    }
+
+    .admin-badge {
+      background: rgba(200,151,58,0.1);
+      border: 1px solid rgba(200,151,58,0.3);
+      color: var(--primary);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 2px;
+      margin-left: auto;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 36px;
+    }
+
+    .dashboard-header {
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background-color: var(--card-bg);
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon.gold { background: rgba(200,151,58,0.15); color: var(--primary); }
+    .stat-icon.green { background: rgba(92,184,92,0.15); color: var(--success); }
+    .stat-icon.blue { background: rgba(52,152,219,0.15); color: var(--info); }
+    .stat-icon.red { background: rgba(231,76,60,0.15); color: var(--danger); }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #fff;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #222;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .booking-card {
+      background-color: var(--card-bg);
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .booking-card.upcoming {
+      border-left: 3px solid var(--success);
+    }
+
+    .booking-card.completed {
+      border-left: 3px solid #444;
+    }
+
+    .booking-card.cancelled {
+      border-left: 3px solid var(--danger);
+    }
+
+    .booking-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .booking-info {
+      flex: 1;
+    }
+
+    .booking-title {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .booking-detail {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+
+    .status-badge {
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-badge.upcoming {
+      background: rgba(92,184,92,0.15);
+      color: var(--success);
+    }
+
+    .status-badge.completed {
+      background: rgba(136,136,136,0.1);
+      color: #999;
+    }
+
+    .status-badge.cancelled {
+      background: rgba(231,76,60,0.1);
+      color: var(--danger);
+    }
+
+    .ticket-count {
+      text-align: center;
+    }
+
+    .ticket-count .number {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid #333;
+      color: var(--text-muted);
+      border-radius: 3px;
+      padding: 5px 12px;
+    }
+
+    .btn-cancel:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .admin-section {
+      background: rgba(200,151,58,0.03);
+      border: 1px solid rgba(200,151,58,0.15);
+      border-radius: 6px;
+      padding: 28px;
+      margin-top: 32px;
+    }
+
+    .admin-stat {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 6px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .admin-stat .number {
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand" href="/">
+      Advanced Events
+    </a>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+
+      <a class="nav-link" href="/">
+        Home
+      </a>
+
+      <a class="nav-link" href="/contact">
+        Contact
+      </a>
+
+      <a class="btn-nav-login" href="/logout">
+        Logout
+      </a>
+
+    </div>
+
+  </div>
+</nav>
+
+<div class="dashboard-wrapper">
+
+  <div class="sidebar">
+
+    <div class="sidebar-profile">
+
+      <div class="avatar">
+
+        <%= locals.user ? user.name[0].toUpperCase() : 'U' %>
+
+      </div>
+
+      <h6>
+        <%= locals.user ? user.name : 'User' %>
+      </h6>
+
+      <p>
+        <%= locals.user ? user.email : '' %>
+      </p>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a href="/dashboard" class="active">
+        <i class="bi bi-grid"></i>
+        Dashboard
+      </a>
+
+      <a href="/dashboard#bookings">
+        <i class="bi bi-ticket-perforated"></i>
+        My Bookings
+      </a>
+
+      <a href="/">
+        <i class="bi bi-search"></i>
+        Browse Events
+      </a>
+
+      <% if (locals.user && user.role === 'admin') { %>
+
+        <a href="/admin">
+          <i class="bi bi-shield-lock"></i>
+          Admin Panel
+          <span class="admin-badge">
+            Admin
+          </span>
+        </a>
+
+        <a href="/admin/enquiries">
+          <i class="bi bi-chat-left-text"></i>
+          Enquiries
+        </a>
+
+      <% } %>
+
+    </nav>
+
+  </div>
+
+  <div class="main-content">
+
+    <div class="dashboard-header">
+
+      <h2>
+        My Dashboard
+      </h2>
+
+      <p>
+
+        Welcome back,
+
+        <strong style="color:#fff;">
+
+          <%= locals.user ? user.name : 'there' %>
+
+        </strong>
+
+      </p>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+      <div class="col-6 col-lg-3">
+
+        <div class="stat-card">
+
+          <div class="stat-icon gold">
+
+            <i class="bi bi-ticket-perforated"></i>
+
+          </div>
+
+          <div>
+
+            <div class="stat-number">
+
+              <%= totalBookings || 0 %>
+
+            </div>
+
+            <div class="stat-label">
+
+              Total Bookings
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-6 col-lg-3">
+
+        <div class="stat-card">
+
+          <div class="stat-icon green">
+
+            <i class="bi bi-calendar-check"></i>
+
+          </div>
+
+          <div>
+
+            <div class="stat-number">
+
+              <%= upcomingCount || 0 %>
+
+            </div>
+
+            <div class="stat-label">
+
+              Upcoming
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-6 col-lg-3">
+
+        <div class="stat-card">
+
+          <div class="stat-icon blue">
+
+            <i class="bi bi-clock-history"></i>
+
+          </div>
+
+          <div>
+
+            <div class="stat-number">
+
+              <%= pastCount || 0 %>
+
+            </div>
+
+            <div class="stat-label">
+
+              Completed
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-6 col-lg-3">
+
+        <div class="stat-card">
+
+          <div class="stat-icon red">
+
+            <i class="bi bi-star"></i>
+
+          </div>
+
+          <div>
+
+            <div class="stat-number">
+              —
+            </div>
+
+            <div class="stat-label">
+              Top Category
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="bookings">
+
+  <div class="section-heading">
+
+    <span>
+      My Bookings
+    </span>
+
+  </div>
+
+  <% if (bookings && bookings.length > 0) { %>
+
+    <% bookings.forEach(function(booking) { %>
+
+      <% if (booking.event) { %>
+
+        <div class="booking-card <%= booking.bookingStatus.toLowerCase() %>">
+
+          <img
+            src="<%= booking.event.image %>"
+            class="booking-img"
+          />
+
+          <div class="booking-info">
+
+            <div class="booking-title">
+
+              <%= booking.event.title %>
+
+            </div>
+
+            <div class="booking-detail">
+
+              <%= new Date(booking.event.date).toDateString() %>
+
+            </div>
+
+            <div class="booking-detail">
+
+              <%= booking.event.location %>
+
+            </div>
+
+            <span class="status-badge <%= booking.bookingStatus.toLowerCase() %>">
+
+              <%= booking.bookingStatus %>
+
+            </span>
+
+          </div>
+
+          <div class="ticket-count">
+
+            <div class="number">
+
+              <%= booking.ticketsBooked %>
+
+            </div>
+
+            <div class="label">
+
+              Tickets
+
+            </div>
+
+          </div>
+
+          <% if (booking.bookingStatus === 'Upcoming') { %>
+
+            <form
+              action="/bookings/<%= booking._id %>/cancel"
+              method="POST"
+            >
+
+              <button
+                type="submit"
+                class="btn-cancel"
+              >
+
+                Cancel
+
+              </button>
+
+            </form>
+
+          <% } %>
+
+        </div>
+
+      <% } %>
+
+    <% }) %>
+
+  <% } else { %>
+
+    <div class="empty-state">
+
+      <i class="bi bi-ticket-perforated"></i>
+
+      <h5>
+        No bookings yet
+      </h5>
+
+    </div>
+
+  <% } %>
+
+</div>
+
+    <% if (locals.user && user.role === 'admin') { %>
+
+      <div class="admin-section">
+
+        <h4 style="margin-bottom:20px; color:var(--primary);">
+
+          Admin Analytics
+
+        </h4>
+
+        <div class="row g-3">
+
+          <div class="col-6 col-md-3">
+
+            <div class="admin-stat">
+
+              <div class="number">
+
+                <%= adminAnalytics ? adminAnalytics.totalBookings : 0 %>
+
+              </div>
+
+              <div class="label">
+
+                Total Bookings
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-6 col-md-3">
+
+            <div class="admin-stat">
+
+              <div class="number">
+
+                <%= adminAnalytics ? adminAnalytics.totalEvents : 0 %>
+
+              </div>
+
+              <div class="label">
+
+                Total Events
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-6 col-md-3">
+
+            <div class="admin-stat">
+
+              <div class="number">
+
+                <%= adminAnalytics ? adminAnalytics.totalUsers : 0 %>
+
+              </div>
+
+              <div class="label">
+
+                Users
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-6 col-md-3">
+
+            <div class="admin-stat">
+
+              <div class="number">
+
+                <%= adminAnalytics ? adminAnalytics.totalEnquiries : 0 %>
+
+              </div>
+
+              <div class="label">
+
+                Enquiries
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% } %>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

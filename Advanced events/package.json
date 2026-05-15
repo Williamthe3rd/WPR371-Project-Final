@@ -1,0 +1,17 @@
+{
+  "name": "advanced-events",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^4.6.0",
+    "ejs": "^3.1.10",
+    "express": "^4.22.2",
+    "express-session": "^1.19.0",
+    "mongodb": "^4.17.2",
+    "mongoose": "^7.8.9"
+  }
+}

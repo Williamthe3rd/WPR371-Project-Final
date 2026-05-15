@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Advanced Events — Discover Events
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+  />
+
+  <style>
+
+    :root{
+
+      --primary:#c8973a;
+      --dark:#0f0f0f;
+      --card-bg:#1a1a1a;
+      --text-light:#e8e8e8;
+      --text-muted:#888;
+      --sold-out:#e74c3c;
+
+    }
+
+    body{
+
+      background-color:var(--dark);
+      color:var(--text-light);
+      font-family:'Lato',sans-serif;
+      font-weight:300;
+
+    }
+
+    h1,h2,h3,h4{
+
+      font-family:'Playfair Display',serif;
+
+    }
+
+    .navbar{
+
+      background-color:rgba(15,15,15,0.97);
+      border-bottom:1px solid rgba(200,151,58,0.3);
+      padding:1rem 2rem;
+
+    }
+
+    .navbar-brand{
+
+      font-family:'Playfair Display',serif;
+      font-size:1.5rem;
+      color:var(--primary)!important;
+      letter-spacing:1px;
+
+    }
+
+    .nav-link{
+
+      color:var(--text-muted)!important;
+      font-weight:400;
+      letter-spacing:0.5px;
+      transition:color 0.2s;
+
+    }
+
+    .nav-link:hover{
+
+      color:var(--primary)!important;
+
+    }
+
+    .btn-nav-login{
+
+      border:1px solid var(--primary);
+      color:var(--primary);
+      border-radius:2px;
+      padding:6px 18px;
+      font-size:0.85rem;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      transition:all 0.2s;
+
+    }
+
+    .btn-nav-login:hover{
+
+      background-color:var(--primary);
+      color:#000;
+
+    }
+
+    .hero{
+
+      background:
+      linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.85)),
+      url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400')
+      center/cover no-repeat;
+
+      padding:100px 0 70px;
+      text-align:center;
+
+    }
+
+    .hero h1{
+
+      font-size:clamp(2.5rem,6vw,4.5rem);
+      color:#fff;
+      letter-spacing:-1px;
+      margin-bottom:1rem;
+
+    }
+
+    .hero h1 span{
+
+      color:var(--primary);
+
+    }
+
+    .hero p{
+
+      color:var(--text-muted);
+      font-size:1.1rem;
+      max-width:500px;
+      margin:0 auto 2.5rem;
+
+    }
+
+    .search-bar{
+
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(200,151,58,0.3);
+      border-radius:4px;
+      padding:6px 6px 6px 16px;
+      display:flex;
+      align-items:center;
+      max-width:600px;
+      margin:0 auto;
+      gap:8px;
+
+    }
+
+    .search-bar input{
+
+      background:transparent;
+      border:none;
+      color:#fff;
+      font-family:'Lato',sans-serif;
+      font-size:0.95rem;
+      flex:1;
+      outline:none;
+
+    }
+
+    .search-bar input::placeholder{
+
+      color:var(--text-muted);
+
+    }
+
+    .btn-search{
+
+      background-color:var(--primary);
+      color:#000;
+      border:none;
+      border-radius:2px;
+      padding:8px 20px;
+      font-weight:700;
+      font-size:0.85rem;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      transition:opacity 0.2s;
+
+    }
+
+    .btn-search:hover{
+
+      opacity:0.85;
+
+    }
+
+    .events-section{
+
+      padding:50px 0 80px;
+
+    }
+
+    .section-title{
+
+      font-size:1.8rem;
+      color:#fff;
+      margin-bottom:8px;
+
+    }
+
+    .section-title::after{
+
+      content:'';
+      display:block;
+      width:40px;
+      height:2px;
+      background:var(--primary);
+      margin-top:8px;
+
+    }
+
+    .event-card{
+
+      background-color:var(--card-bg);
+      border:1px solid #2a2a2a;
+      border-radius:6px;
+      overflow:hidden;
+      transition:transform 0.25s,border-color 0.25s;
+      height:100%;
+
+    }
+
+    .event-card:hover{
+
+      transform:translateY(-5px);
+      border-color:rgba(200,151,58,0.4);
+
+    }
+
+    .event-card img{
+
+      width:100%;
+      height:190px;
+      object-fit:cover;
+
+    }
+
+    .event-card-body{
+
+      padding:18px;
+
+    }
+
+    .event-category{
+
+      font-size:0.72rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:var(--primary);
+      font-weight:700;
+      margin-bottom:6px;
+
+    }
+
+    .event-card-title{
+
+      font-size:1.1rem;
+      color:#fff;
+      margin-bottom:10px;
+      line-height:1.3;
+
+    }
+
+    .event-detail{
+
+      display:flex;
+      align-items:center;
+      gap:7px;
+      color:var(--text-muted);
+      font-size:0.82rem;
+      margin-bottom:5px;
+
+    }
+
+    .event-detail i{
+
+      color:var(--primary);
+      font-size:0.85rem;
+
+    }
+
+    .event-card-footer{
+
+      padding:12px 18px;
+      border-top:1px solid #252525;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+    }
+
+    .tickets-left{
+
+      font-size:0.78rem;
+      color:var(--text-muted);
+
+    }
+
+    .tickets-left span{
+
+      color:#5cb85c;
+      font-weight:700;
+
+    }
+
+    .btn-book{
+
+      background-color:var(--primary);
+      color:#000;
+      border:none;
+      border-radius:2px;
+      padding:6px 16px;
+      font-size:0.8rem;
+      font-weight:700;
+      letter-spacing:0.5px;
+      text-transform:uppercase;
+      transition:opacity 0.2s;
+
+    }
+
+    .btn-book:hover{
+
+      opacity:0.85;
+      color:#000;
+
+    }
+
+    .badge-sold-out{
+
+      background-color:var(--sold-out);
+      color:#fff;
+      font-size:0.75rem;
+      padding:5px 12px;
+      border-radius:2px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+
+  <div class="container">
+
+    <a class="navbar-brand" href="/">
+      Advanced Events
+    </a>
+
+    <div
+      class="collapse navbar-collapse"
+      id="navMenu"
+    >
+
+      <ul class="navbar-nav ms-auto align-items-center gap-3">
+
+        <li class="nav-item">
+          <a class="nav-link" href="/">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">
+            Contact
+          </a>
+        </li>
+
+        <% if (locals.user) { %>
+
+          <li class="nav-item">
+
+            <a class="nav-link" href="/dashboard">
+
+              <i class="bi bi-person-circle"></i>
+
+              <%= user.name %>
+
+            </a>
+
+          </li>
+
+          <li class="nav-item">
+
+            <a class="btn-nav-login" href="/logout">
+              Logout
+            </a>
+
+          </li>
+
+        <% } else { %>
+
+          <li class="nav-item">
+
+            <a class="btn-nav-login" href="/login">
+              Login
+            </a>
+
+          </li>
+
+        <% } %>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<section class="hero">
+
+  <div class="container">
+
+    <h1>
+
+      Discover
+
+      <span>
+        Extraordinary
+      </span>
+
+      <br/>
+
+      Events
+
+    </h1>
+
+    <p>
+
+      Book tickets for conferences,
+      festivals, workshops and more.
+
+    </p>
+
+    <form
+      action="/events/search"
+      method="GET"
+    >
+
+      <div class="search-bar">
+
+        <input
+          type="text"
+          name="q"
+          placeholder="Search events..."
+          value="<%= locals.searchQuery || '' %>"
+        />
+
+        <button
+          type="submit"
+          class="btn-search"
+        >
+
+          Search
+
+        </button>
+
+        <a
+  href="/"
+  class="btn btn-outline-light"
+  style="
+    border-color:#c8973a;
+    color:#c8973a;
+  "
+>
+
+  <i class="bi bi-arrow-clockwise"></i>
+
+  Refresh
+
+</a>
+
+      </div>
+
+      
+
+    </form>
+
+  </div>
+
+</section>
+
+<section class="events-section">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Upcoming Events
+    </h2>
+
+    <% if (locals.events && events.length > 0) { %>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        <% events.forEach(function(event){ %>
+
+          <div class="col">
+
+            <div class="event-card">
+
+              <img
+                src="<%= event.image %>"
+                alt="<%= event.title %>"
+              />
+
+              <div class="event-card-body">
+
+                <div class="event-category">
+                  <%= event.category %>
+                </div>
+
+                <h3 class="event-card-title">
+                  <%= event.title %>
+                </h3>
+
+                <div class="event-detail">
+
+                  <i class="bi bi-calendar3"></i>
+
+                  <span>
+                    <%= new Date(event.date).toDateString() %>
+                  </span>
+
+                </div>
+
+                <div class="event-detail">
+
+                  <i class="bi bi-geo-alt"></i>
+
+                  <span>
+                    <%= event.location %>
+                  </span>
+
+                </div>
+
+                <div class="event-detail">
+
+                  <i class="bi bi-tag"></i>
+
+                  <span>
+
+                    <%= event.price === 0 ? 'Free' : 'R' + event.price %>
+
+                  </span>
+
+                </div>
+
+              </div>
+
+              <div class="event-card-footer">
+
+                <div class="tickets-left">
+
+                  <span>
+
+                    <%= event.capacity - event.bookedCount %>
+
+                  </span>
+
+                  tickets left
+
+                </div>
+
+                <% if (event.capacity - event.bookedCount <= 0) { %>
+
+                  <span class="badge-sold-out">
+                    Sold Out
+                  </span>
+
+                <% } else { %>
+
+                  <form
+                    action="/book/<%= event._id %>"
+                    method="POST"
+                  >
+
+                    <button
+                      type="submit"
+                      class="btn-book"
+                    >
+
+                      Book Now
+
+                    </button>
+
+                  </form>
+
+                <% } %>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        <% }); %>
+
+      </div>
+
+    <% } else { %>
+
+      <div class="no-events">
+
+        <h4>
+          No events found
+        </h4>
+
+      </div>
+
+    <% } %>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <div class="container">
+
+    <p>
+
+      &copy; 2026
+
+      Advanced Events (Pty) Ltd
+
+    </p>
+
+  </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/main.js"></script>
+
+</body>
+
+</html>
